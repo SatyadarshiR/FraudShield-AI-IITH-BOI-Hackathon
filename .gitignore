@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Frontend build output
+frontend/.next/
+frontend/out/
+
+# Backend local environment and runtime files
+backend/.venv/
+backend/fraudshield.db
+backend/storage/
+
+# Environment files
+.env
+.env.local
+backend/.env
+frontend/.env.local
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

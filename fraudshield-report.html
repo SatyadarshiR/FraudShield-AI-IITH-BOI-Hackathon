@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>FraudShield AI Report - FreeTrader.apk</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; color: #172033; background: #f4f7fb; }
+    main { max-width: 1040px; margin: 0 auto; padding: 36px; }
+    header { background: #101827; color: white; padding: 28px; border-radius: 12px; }
+    h1 { font-size: 28px; margin: 0; }
+    h2 { margin-top: 28px; font-size: 18px; }
+    p, li { line-height: 1.55; }
+    .meta { color: #aeb9cc; font-size: 13px; margin-top: 8px; }
+    .score { display: inline-block; margin-top: 18px; padding: 10px 14px; border-radius: 8px; background: #dc3545; color: white; font-weight: 700; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; }
+    .metric { background: white; border: 1px solid #d9e1ee; border-radius: 8px; padding: 12px; }
+    .metric span { display: block; color: #637089; font-size: 12px; }
+    .metric strong { display: block; margin-top: 6px; font-size: 22px; }
+    .bar { height: 8px; border-radius: 999px; background: #e7edf6; margin-top: 10px; overflow: hidden; }
+    .bar i { display: block; height: 8px; border-radius: 999px; background: #0891b2; }
+    section { background: white; border: 1px solid #d9e1ee; border-radius: 12px; padding: 22px; margin-top: 18px; }
+    details { border: 1px solid #d9e1ee; border-radius: 8px; padding: 12px 14px; margin-top: 10px; background: #fbfdff; }
+    summary { cursor: pointer; font-weight: 700; }
+    .num { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 6px; background: #101827; color: white; font-size: 12px; margin-right: 8px; }
+    details p { color: #4f5f78; margin-bottom: 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>FraudShield AI Report - FreeTrader.apk</h1>
+      <p class="meta">Analysis ID: 76553a1f-621f-422a-83bd-7d2d8083d904 | APK Type: hybrid | File: FreeTrader.apk</p>
+      <div class="score">Risk Score: 97/100 - CRITICAL</div>
+    </header>
+    <section>
+      <h2>Indicator Counts</h2>
+      <div class="grid"><div class='metric'><div><span>Permissions</span><strong>5</strong></div><div class='bar'><i style='width:26%'></i></div></div>
+<div class='metric'><div><span>Apis</span><strong>8</strong></div><div class='bar'><i style='width:42%'></i></div></div>
+<div class='metric'><div><span>Domains</span><strong>3</strong></div><div class='bar'><i style='width:16%'></i></div></div>
+<div class='metric'><div><span>Ips</span><strong>0</strong></div><div class='bar'><i style='width:0%'></i></div></div>
+<div class='metric'><div><span>Endpoints</span><strong>19</strong></div><div class='bar'><i style='width:100%'></i></div></div>
+<div class='metric'><div><span>Telegram</span><strong>3</strong></div><div class='bar'><i style='width:16%'></i></div></div>
+<div class='metric'><div><span>Fraud Indicators</span><strong>9</strong></div><div class='bar'><i style='width:47%'></i></div></div>
+<div class='metric'><div><span>Infrastructure</span><strong>7</strong></div><div class='bar'><i style='width:37%'></i></div></div>
+<div class='metric'><div><span>Money Flow</span><strong>6</strong></div><div class='bar'><i style='width:32%'></i></div></div></div>
+    </section>
+    <section>
+      <h2>Executive Summary</h2>
+      <p>FreeTraderApp presents itself as a P2P trading or merchant-task platform, but the available report indicates a prepaid-task fraud workflow: Telegram/SMS grooming, invite-code onboarding, wallet/UPI binding, small fake rewards to build trust, larger task deposits, freeze/unfreeze pressure, and mule account recycling for laundering. The sample should be treated as a critical financial-fraud APK.</p>
+    </section>
+    <section>
+      <h2>Technical Findings</h2>
+      <details open><summary><span class='num'>1</span>Finding: Domain Evidence</summary><p>freetraderapp.com, expay.me, shellphy-trader.s3.ap-southeast-1.amazonaws.com</p></details>
+<details ><summary><span class='num'>2</span>Finding: Payment Callback Routes</summary><p>/api/payment-orders/pending-list, /payment-orders/pending-list, /payment-orders/, /api/payment-orders/{id}/confirm, https://expay.me/api/payment-orders/571630/callback, https://expay.me/api/payment-orders/572147/callback</p></details>
+<details ><summary><span class='num'>3</span>Finding: UPI Wallet Routes</summary><p>/api/upi/providers, /upi, /upi/edit?type=Airtel, /upi/edit?type=Freecharge, /upi/edit?type=Mobikwik, /upi/edit?type=Paytm, /upi/edit?type=PhonePe</p></details>
+<details ><summary><span class='num'>4</span>Finding: Onboarding/Auth Routes</summary><p>/api/user/register, /api/auth/google/redirect, /api/customers/me</p></details>
+<details ><summary><span class='num'>5</span>Finding: Telegram/Social Evidence</summary><p>@freeTrader25, @Atrader2020, Invite code example: R1BPE</p></details>
+<details ><summary><span class='num'>6</span>Finding: APK Permission Surface</summary><p>INTERNET, ACCESS_NETWORK_STATE, READ_SMS, POST_NOTIFICATIONS, CAMERA</p></details>
+<details ><summary><span class='num'>7</span>Finding: Hybrid/API Surface</summary><p>WebView, Capacitor hybrid runtime, Vue 3 / Vant UI frontend routes, Google OAuth redirect, UPI intent / wallet binding flow, Screenshot upload flow, Remote API task feed, Payment callback integration</p></details>
+<details ><summary><span class='num'>8</span>Finding: Fraud Mechanic</summary><p>Claims to match merchant orders but lacks real market data, trading charts, KYC, company identity, or licensing.</p></details>
+<details ><summary><span class='num'>9</span>Finding: Fraud Mechanic</summary><p>Uses prepaid task rewards such as 2.5% commission plus bonuses to lure users into deposits.</p></details>
+<details ><summary><span class='num'>10</span>Finding: Fraud Mechanic</summary><p>Uses future API timestamps such as 2025-12-11, consistent with copied fraud-kit templates.</p></details>
+<details ><summary><span class='num'>11</span>Finding: Fraud Mechanic</summary><p>Displays wallet/UPI isolation instructions that discourage normal personal use of the linked UPI account.</p></details>
+<details ><summary><span class='num'>12</span>Finding: Fraud Mechanic</summary><p>Offers a small first-gift credit around INR 50 to build trust before larger deposits.</p></details>
+<details ><summary><span class='num'>13</span>Finding: Fraud Mechanic</summary><p>Uses freeze_amount and unfreeze/face-verification pressure to block withdrawals and escalate losses.</p></details>
+<details ><summary><span class='num'>14</span>Finding: Fraud Mechanic</summary><p>Recycles a small pool of mule accounts across a much larger task volume.</p></details>
+<details ><summary><span class='num'>15</span>Finding: Fraud Mechanic</summary><p>Every sampled task contains a notify_url pointing to expay.me payment-order callback infrastructure.</p></details>
+<details ><summary><span class='num'>16</span>Finding: Fraud Mechanic</summary><p>Extracted web routes expose UPI edit screens for Airtel, Freecharge, MobiKwik, Paytm, and PhonePe.</p></details>
+<details ><summary><span class='num'>17</span>Finding: Infrastructure Indicator</summary><p>Disposable domain profile: short registration window, hidden ownership, and 1-year expiry.</p></details>
+<details ><summary><span class='num'>18</span>Finding: Infrastructure Indicator</summary><p>Amazon Registrar with privacy protection and hosting associated with AWS Singapore / ap-southeast-1.</p></details>
+<details ><summary><span class='num'>19</span>Finding: Infrastructure Indicator</summary><p>Laravel PHP backend with Vue 3 + Vant UI frontend according to the report.</p></details>
+<details ><summary><span class='num'>20</span>Finding: Infrastructure Indicator</summary><p>Extracted URLs include Capacitor runtime indicators, supporting hybrid APK/WebView packaging.</p></details>
+<details ><summary><span class='num'>21</span>Finding: Infrastructure Indicator</summary><p>S3-hosted assets under shellphy-trader-style bucket naming.</p></details>
+<details ><summary><span class='num'>22</span>Finding: Infrastructure Indicator</summary><p>Extracted asset path includes /web/assets/telegram-BoRd92nF.png, supporting Telegram-driven user flow.</p></details>
+<details ><summary><span class='num'>23</span>Finding: Infrastructure Indicator</summary><p>Chinese gateway error text from expay.me indicates non-Indian backend/payment control.</p></details>
+<details ><summary><span class='num'>24</span>Finding: Money Flow</summary><p>Victim deposits INR to mule bank accounts shown as merchant-task recipients.</p></details>
+<details ><summary><span class='num'>25</span>Finding: Money Flow</summary><p>User submits UTR and screenshot through the app for confirmation.</p></details>
+<details ><summary><span class='num'>26</span>Finding: Money Flow</summary><p>Payment-order callback is sent to expay.me for aggregation or verification.</p></details>
+<details ><summary><span class='num'>27</span>Finding: Money Flow</summary><p>notify_url proof includes https://expay.me/api/payment-orders/571630/callback and /572147/callback.</p></details>
+<details ><summary><span class='num'>28</span>Finding: Money Flow</summary><p>Mule funds are consolidated and reportedly converted through USDT/TRC20 rails.</p></details>
+<details ><summary><span class='num'>29</span>Finding: Money Flow</summary><p>Funds are routed toward offshore operators, with report attribution to Chinese-linked syndicate patterns.</p></details>
+<details ><summary><span class='num'>30</span>Finding: Evidence Artifact</summary><p>Domain: freetraderapp.com, distributed as a sideloaded APK through Telegram/WhatsApp channels.</p></details>
+<details ><summary><span class='num'>31</span>Finding: Evidence Artifact</summary><p>Telegram handlers reported: @freeTrader25 and @Atrader2020.</p></details>
+<details ><summary><span class='num'>32</span>Finding: Evidence Artifact</summary><p>UPI provider configuration includes PhonePe, Airtel, MobiKwik, Freecharge, and Paytm toggles.</p></details>
+<details ><summary><span class='num'>33</span>Finding: Evidence Artifact</summary><p>Payment tasks include beneficiary names, IFSC codes, UTR submission, and screenshot proof requirements.</p></details>
+<details ><summary><span class='num'>34</span>Finding: Evidence Artifact</summary><p>Endpoint /api/payment-orders/pending-list reportedly returns hundreds of task records per request.</p></details>
+<details ><summary><span class='num'>35</span>Finding: Evidence Artifact</summary><p>Dataset analysis found approximately 735 unique mule accounts reused across a theoretical 120,000 task records.</p></details>
+<details ><summary><span class='num'>36</span>Finding: Evidence Artifact</summary><p>Chinese error phrase from payment gateway translates to order not locked.</p></details>
+<details ><summary><span class='num'>37</span>Finding: Evidence Artifact</summary><p>Callback response proof contains message &#x27;订单未锁定&#x27; / &#x27;Order not locked&#x27;.</p></details>
+<details ><summary><span class='num'>38</span>Finding: Evidence Artifact</summary><p>URL extraction shows freetraderapp.com/payment-orders/pending-list and UPI edit routes for multiple wallet providers.</p></details>
+<details ><summary><span class='num'>39</span>Finding: Evidence Artifact</summary><p>URL extraction shows Capacitor and Vue runtime references, supporting hybrid app architecture.</p></details>
+<details ><summary><span class='num'>40</span>Finding: Evidence Artifact</summary><p>No SEBI/RBI/company/license identity is presented in the report evidence.</p></details>
+    </section>
+    <section>
+      <h2>Recommendations</h2>
+      <details open><summary><span class='num'>1</span>Action: Block the domain, APK distribution links, Telegram handles, and payment callback domain im</summary><p>Block the domain, APK distribution links, Telegram handles, and payment callback domain immediately.</p></details>
+<details ><summary><span class='num'>2</span>Action: Preserve APK, screenshots, UTRs, transaction IDs, invite codes, Telegram chats, and report</summary><p>Preserve APK, screenshots, UTRs, transaction IDs, invite codes, Telegram chats, and report artifacts.</p></details>
+<details ><summary><span class='num'>3</span>Action: Report to cybercrime.gov.in and provide bank/UPI beneficiary details for mule-account free</summary><p>Report to cybercrime.gov.in and provide bank/UPI beneficiary details for mule-account freezing.</p></details>
+<details ><summary><span class='num'>4</span>Action: Escalate to bank fraud desks and request transaction hold/reversal where possible.</summary><p>Escalate to bank fraud desks and request transaction hold/reversal where possible.</p></details>
+<details ><summary><span class='num'>5</span>Action: Treat linked wallet/UPI accounts as compromised and rotate credentials, PINs, and OAuth ac</summary><p>Treat linked wallet/UPI accounts as compromised and rotate credentials, PINs, and OAuth access.</p></details>
+<details ><summary><span class='num'>6</span>Action: Share mule account indicators with financial intelligence and law-enforcement partners.</summary><p>Share mule account indicators with financial intelligence and law-enforcement partners.</p></details>
+    </section>
+  </main>
+</body>
+</html>
